@@ -1,0 +1,582 @@
+
+.studentid-page {
+  min-height: 100vh;
+  padding: 28px;
+  color: #202b25;
+  background:
+    radial-gradient(ellipse at 90% 0%, #dce6d850, transparent 40%),
+    #f6f6f1;
+}
+
+.sid-hero {
+  min-height: 205px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #d5dfd2;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #e8eee5, #dce7d9 65%, #e9ece4);
+}
+
+.sid-eyebrow {
+  color: #607b62;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.sid-hero h1 {
+  margin: 13px 0 8px;
+  color: #202b25;
+  font-size: clamp(27px, 4vw, 39px);
+  letter-spacing: -1px;
+}
+
+.sid-hero h1 span {
+  color: #607b62;
+}
+
+.sid-hero p {
+  color: #59665d;
+  font-size: 13px;
+}
+
+.sid-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.sid-tags span {
+  padding: 8px 12px;
+  border: 1px solid #d1ddcf;
+  border-radius: 20px;
+  color: #3f5945;
+  background: #f7f8f3;
+  font-size: 11px;
+}
+
+.sid-hero-symbol {
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c3d1c0;
+  border-radius: 22px;
+  color: #3f5945;
+  background: linear-gradient(145deg, #d4e2d1, #e9eee5);
+  box-shadow: 0 10px 28px #3f59451a;
+  font-size: 42px;
+  font-weight: 900;
+  transform: rotate(7deg);
+}
+
+.sid-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.sid-preview-section,
+.sid-details-panel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e0e3da;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px #202b2508;
+}
+
+.sid-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.sid-section-heading h2 {
+  margin-top: 7px;
+  color: #202b25;
+  font-size: 21px;
+}
+
+.sid-active-badge {
+  padding: 7px 11px;
+  border: 1px solid #c9dfcc;
+  border-radius: 20px;
+  color: #3f7048;
+  background: #eaf4e9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sid-card {
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  aspect-ratio: 1.58;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.sid-card.sid-flipped {
+  transform: rotateY(180deg);
+}
+
+.sid-card-front,
+.sid-card-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 19px;
+  border: 1px solid #a9bda7;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  background:
+    radial-gradient(circle at 90% 15%, #ffffff70, transparent 38%),
+    linear-gradient(135deg, #e5ede1, #d4e1d0 70%, #c4d5c0);
+  box-shadow: 0 14px 30px #3f59451c;
+  color: #25352a;
+}
+
+.sid-card-front::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  right: -100px;
+  bottom: -130px;
+  border: 1px solid #3f594530;
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px #3f594508, 0 0 0 40px #3f594505;
+}
+
+.sid-card-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.sid-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sid-college-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: white;
+  background: linear-gradient(135deg, #607b62, #3f5945);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.sid-card-top strong {
+  display: block;
+  color: #25352a;
+  font-size: 11px;
+  letter-spacing: .7px;
+}
+
+.sid-card-top small {
+  display: block;
+  margin-top: 4px;
+  color: #536b57;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.sid-card-chip {
+  margin-left: auto;
+  color: #536b57;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.sid-card-body {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 17px;
+}
+
+.sid-photo {
+  flex: 0 0 86px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+  border-radius: 9px;
+  color: #3f5945;
+  background: linear-gradient(145deg, #d4e2d1, #aebfa9);
+}
+
+.sid-photo span {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.sid-student-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sid-student-info small {
+  color: #536b57;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.sid-student-info h2 {
+  overflow-wrap: anywhere;
+  color: #202b25;
+  font-size: clamp(13px, 2vw, 19px);
+}
+
+.sid-student-info strong {
+  margin-bottom: 3px;
+  overflow-wrap: anywhere;
+  color: #3f5945;
+  font-size: 10px;
+}
+
+.sid-card-bottom {
+  position: absolute;
+  bottom: 14px;
+  left: 19px;
+  right: 19px;
+  display: flex;
+  justify-content: space-between;
+  color: #536b57;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.sid-card-qr {
+  padding: 10px;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.sid-card-back h2 {
+  color: #25352a;
+  font-size: 18px;
+}
+
+.sid-card-back > strong {
+  color: #3f5945;
+  font-size: 12px;
+}
+
+.sid-card-back > span {
+  color: #59665d;
+  font-size: 10px;
+}
+
+.sid-back-footer {
+  position: absolute;
+  bottom: 14px;
+  color: #607b62;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.sid-card-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sid-card-controls button,
+.sid-edit-btn,
+.sid-save-btn {
+  padding: 11px 14px;
+  border: 1px solid #d1ddcf;
+  border-radius: 8px;
+  color: #3f5945;
+  background: #f0f4ed;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.sid-card-controls button:hover,
+.sid-edit-btn:hover {
+  background: #e3ebdf;
+  transform: translateY(-1px);
+}
+
+.sid-card-controls .sid-download,
+.sid-save-btn {
+  border: 0;
+  color: #ffffff;
+  background: #3f5945;
+}
+
+.sid-card-controls .sid-download:hover,
+.sid-save-btn:hover {
+  background: #304a36;
+}
+
+.sid-hint {
+  margin-top: 13px;
+  text-align: center;
+  color: #69736a;
+  font-size: 10px;
+}
+
+.sid-detail-list {
+  display: grid;
+  gap: 0;
+}
+
+.sid-detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e9ece5;
+}
+
+.sid-detail-item span {
+  color: #69736a;
+  font-size: 12px;
+}
+
+.sid-detail-item strong {
+  color: #25352a;
+  text-align: right;
+  font-size: 12px;
+}
+
+.sid-detail-item input {
+  width: 58%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #d5dfd2;
+  border-radius: 7px;
+  outline: none;
+  color: #202b25;
+  background: #fafbf8;
+  font-size: 12px;
+}
+
+.sid-detail-item input:focus {
+  border-color: #607b62;
+  box-shadow: 0 0 0 3px #607b6218;
+}
+
+.sid-save-btn {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.sid-security-panel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 19px;
+  border: 1px solid #dce5d8;
+  border-radius: 14px;
+  background: #edf3e9;
+}
+
+.sid-security-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #3f5945;
+  background: #dce8d8;
+  font-size: 21px;
+}
+
+.sid-security-panel strong {
+  color: #25352a;
+  font-size: 12px;
+}
+
+.sid-security-panel p {
+  margin-top: 5px;
+  color: #59665d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sid-security-status {
+  margin-left: auto;
+  color: #3f7048;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 950px) {
+  .sid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .studentid-page {
+    padding: 14px;
+  }
+
+  .sid-hero {
+    padding: 22px;
+  }
+
+  .sid-hero-symbol {
+    width: 70px;
+    height: 70px;
+    font-size: 27px;
+  }
+
+  .sid-preview-section,
+  .sid-details-panel {
+    padding: 15px;
+  }
+
+  .sid-card-front,
+  .sid-card-back {
+    padding: 12px;
+  }
+
+  .sid-card-body {
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .sid-photo {
+    flex-basis: 65px;
+    height: 83px;
+  }
+
+  .sid-card-bottom {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    font-size: 6px;
+  }
+
+  .sid-card-controls {
+    flex-wrap: wrap;
+  }
+
+  .sid-security-status {
+    display: none;
+  }
+}
+/* ===== STUDENT ID TEXT VISIBILITY FIX ===== */
+
+.student-id-page {
+  color: #263b2d !important;
+}
+
+.student-id-page h1,
+.student-id-page h2,
+.student-id-page h3,
+.student-id-page h4 {
+  color: #263b2d !important;
+  opacity: 1 !important;
+}
+
+/* Card and profile headings */
+.student-id-page .section-title,
+.student-id-page .card-title {
+  color: #263b2d !important;
+}
+
+/* Student name on ID card */
+.student-id-page .student-name,
+.student-id-page .id-student-name {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+/* Descriptions and labels */
+.student-id-page p,
+.student-id-page label,
+.student-id-page .detail-label {
+  color: #59665d !important;
+  opacity: 1 !important;
+}
+
+/* Important values */
+.student-id-page strong,
+.student-id-page b,
+.student-id-page .detail-value {
+  color: #263b2d !important;
+  opacity: 1 !important;
+}
+/* ===== STUDENT ID: FIX FADED TEXT ===== */
+
+.studentid-page {
+  color: #263b2d !important;
+}
+
+/* Hero heading and section headings */
+.studentid-page .sid-hero h1,
+.studentid-page .sid-section-heading,
+.studentid-page h2,
+.studentid-page h3 {
+  color: #263b2d !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #263b2d !important;
+}
+
+/* Hero description */
+.studentid-page .sid-hero p {
+  color: #59665d !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #59665d !important;
+}
+
+/* Student name on ID card */
+.studentid-page .sid-student-info,
+.studentid-page .sid-student-info h2,
+.studentid-page .sid-student-info h3,
+.studentid-page .sid-student-info p {
+  color: #263b2d !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #263b2d !important;
+}
+
+/* Profile details */
+.studentid-page .sid-detail-item,
+.studentid-page .sid-detail-item span,
+.studentid-page .sid-detail-item strong,
+.studentid-page .sid-detail-item p {
+  color: #263b2d !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #263b2d !important;
+}
+
+/* Small labels */
+.studentid-page .sid-eyebrow,
+.studentid-page .sid-hint {
+  color: #59665d !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #59665d !important;
+}

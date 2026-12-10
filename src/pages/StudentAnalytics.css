@@ -1,0 +1,642 @@
+
+/* =========================================
+   CAMPUSOS — STUDENT ANALYTICS
+   CREAM + SAGE THEME
+========================================= */
+
+.analytics-page {
+  --paper: #f6f6f1;
+  --ink: #202b25;
+  --muted: #59665d;
+  --green: #607b62;
+  --green-deep: #3f5945;
+  --line: rgba(32,43,37,.15);
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px;
+  box-sizing: border-box;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* HEADER */
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.analytics-eyebrow {
+  color: var(--green-deep);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.analytics-header h1 {
+  color: var(--ink);
+  font-size: 34px;
+  margin: 10px 0;
+  font-weight: 750;
+}
+
+.analytics-header p,
+.panel-heading p {
+  color: #465349;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* INPUTS */
+.semester-select,
+.student-search {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #d5ddd3;
+  border-radius: 5px;
+  padding: 12px 15px;
+  outline: none;
+  font-size: 13px;
+}
+
+.semester-select option {
+  background: #fff;
+  color: var(--ink);
+}
+
+.student-search {
+  width: 190px;
+  max-width: 100%;
+}
+
+.student-search::placeholder {
+  color: #69766c;
+  opacity: 1;
+}
+
+/* STATISTICS */
+.analytics-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.analytics-stat-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px;
+  min-height: 125px;
+  overflow: hidden;
+}
+
+.analytics-stat-card > span {
+  color: var(--green-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.analytics-stat-card h2 {
+  color: #17231c;
+  font-size: 32px;
+  margin: 13px 0 5px;
+}
+
+.analytics-stat-card small {
+  color: #465349;
+  font-size: 12px;
+}
+
+.stat-icon {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 37px;
+  height: 37px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.stat-icon.blue {
+  background: #e5edf5;
+  color: #345c83;
+}
+
+.stat-icon.purple {
+  background: #eee8f5;
+  color: #68518a;
+}
+
+.stat-icon.green {
+  background: #e2eee4;
+  color: #3f5945;
+}
+
+.stat-icon.orange {
+  background: #f5eadb;
+  color: #94602c;
+}
+
+/* CHART LAYOUT */
+.analytics-chart-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.analytics-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 23px;
+  min-width: 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.panel-heading h2 {
+  color: var(--ink);
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.panel-tag {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--green-deep);
+  background: #e9eee5;
+  padding: 7px 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+/* SUBJECT PERFORMANCE */
+.subject-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.subject-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #465349;
+}
+
+.subject-label strong {
+  color: #17231c;
+}
+
+.bar-track {
+  height: 9px;
+  background: #e5eae2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #607b62, #91aa8b);
+}
+
+/* ATTENDANCE DONUT */
+.attendance-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  min-height: 210px;
+  flex-wrap: wrap;
+}
+
+.attendance-donut {
+  width: 165px;
+  height: 165px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #607b62 0% 78%,
+    #c66d65 78% 90%,
+    #d6a85d 90% 100%
+  );
+  display: grid;
+  place-items: center;
+}
+
+.donut-inner {
+  width: 119px;
+  height: 119px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-inner strong {
+  color: #17231c;
+  font-size: 27px;
+}
+
+.donut-inner span {
+  color: #59665d;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.attendance-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 10px 65px 35px;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: #465349;
+}
+
+.legend-row strong {
+  color: #17231c;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* TREND CHART */
+.trend-panel {
+  margin-bottom: 20px;
+}
+
+.trend-chart {
+  height: 230px;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 15px;
+  padding: 10px 20px 0;
+}
+
+.trend-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+
+.trend-column strong {
+  color: var(--green-deep);
+  font-size: 13px;
+}
+
+.trend-bar-area {
+  height: 165px;
+  width: min(55px, 75%);
+  display: flex;
+  align-items: flex-end;
+  background: #e5eae2;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+
+.trend-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #91aa8b, #607b62);
+  border-radius: 6px 6px 0 0;
+  min-height: 10px;
+}
+
+.trend-column > span {
+  font-size: 12px;
+  color: #465349;
+}
+
+/* STUDENT TABLE */
+.student-table-panel {
+  margin-bottom: 18px;
+}
+
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  text-align: left;
+}
+
+.analytics-table th {
+  color: var(--green-deep);
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 14px 12px;
+  border-bottom: 1px solid #dce2d9;
+}
+
+.analytics-table td {
+  color: #465349;
+  font-size: 13px;
+  padding: 16px 12px;
+  border-bottom: 1px solid #e6eae3;
+}
+
+.analytics-table tbody tr:hover {
+  background: #f1f4ed;
+}
+
+.analytics-table .student-name {
+  color: #17231c;
+  font-weight: 700;
+}
+
+.student-status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-excellent {
+  background: #e2eee4;
+  color: #315d3b;
+}
+
+.status-good {
+  background: #e5edf5;
+  color: #345c83;
+}
+
+.status-average {
+  background: #f5eadb;
+  color: #875b22;
+}
+
+.status-risk {
+  background: #f6e5e3;
+  color: #a13d35;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.no-students {
+  text-align: center;
+  padding: 25px !important;
+  color: #59665d !important;
+}
+
+.analytics-disclaimer {
+  color: #59665d;
+  font-size: 12px;
+  text-align: right;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+  .analytics-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .analytics-page {
+    padding: 18px;
+  }
+
+  .analytics-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .analytics-header h1 {
+    font-size: 27px;
+  }
+
+  .analytics-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .analytics-stat-card {
+    padding: 15px;
+  }
+
+  .analytics-stat-card h2 {
+    font-size: 24px;
+  }
+
+  .analytics-panel {
+    padding: 16px;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+  }
+
+  .student-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .attendance-content {
+    gap: 18px;
+  }
+
+  .analytics-disclaimer {
+    text-align: left;
+  }
+}
+/* ===== STUDENT ANALYTICS TEXT VISIBILITY FIX ===== */
+
+.analytics-page {
+  color: #263b2d !important;
+}
+
+/* Main headings */
+.analytics-page h1,
+.analytics-page h2,
+.analytics-page h3,
+.analytics-page h4 {
+  color: #263b2d !important;
+  opacity: 1 !important;
+}
+
+/* KPI numbers */
+.analytics-page .stat-value,
+.analytics-page .stat-number,
+.analytics-page .metric-value {
+  color: #3f5945 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+/* Chart headings */
+.analytics-page .chart-title,
+.analytics-page .chart-card h3,
+.analytics-page .chart-card h2 {
+  color: #263b2d !important;
+  opacity: 1 !important;
+}
+
+/* Subtitles and descriptions */
+.analytics-page p,
+.analytics-page .subtitle,
+.analytics-page .chart-subtitle {
+  color: #69736a !important;
+  opacity: 1 !important;
+}
+
+/* Labels and values */
+.analytics-page span,
+.analytics-page label,
+.analytics-page strong {
+  opacity: 1;
+}
+
+/* Keep important numbers dark */
+.analytics-page strong,
+.analytics-page b {
+  color: #263b2d !important;
+
+}
+/* =========================================
+   FINAL FIX — STUDENT ANALYTICS VISIBILITY
+========================================= */
+
+/* Main headings */
+.analytics-page .analytics-header h1,
+.analytics-page .panel-heading h2 {
+  color: #202b25 !important;
+  -webkit-text-fill-color: #202b25 !important;
+  opacity: 1 !important;
+}
+
+/* Header and panel descriptions */
+.analytics-page .analytics-header p,
+.analytics-page .panel-heading p {
+  color: #59665d !important;
+  -webkit-text-fill-color: #59665d !important;
+  opacity: 1 !important;
+}
+
+/* Statistics card headings and numbers */
+.analytics-page .analytics-stat-card > span {
+  color: #3f5945 !important;
+  -webkit-text-fill-color: #3f5945 !important;
+  opacity: 1 !important;
+}
+
+.analytics-page .analytics-stat-card h2 {
+  color: #263b2d !important;
+  -webkit-text-fill-color: #263b2d !important;
+  opacity: 1 !important;
+}
+
+/* Subject labels */
+.analytics-page .subject-label,
+.analytics-page .subject-label strong {
+  color: #263b2d !important;
+  -webkit-text-fill-color: #263b2d !important;
+  opacity: 1 !important;
+}
+
+/* Attendance labels and donut values */
+.analytics-page .donut-inner strong,
+.analytics-page .donut-inner span,
+.analytics-page .legend-row,
+.analytics-page .legend-row strong {
+  opacity: 1 !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+.analytics-page .donut-inner strong,
+.analytics-page .legend-row strong {
+  color: #202b25 !important;
+  -webkit-text-fill-color: #202b25 !important;
+}
+
+.analytics-page .donut-inner span,
+.analytics-page .legend-row {
+  color: #465349 !important;
+  -webkit-text-fill-color: #465349 !important;
+}
+
+/* Student performance table */
+.analytics-page .analytics-table th {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.analytics-page .analytics-table td {
+  color: #263b2d !important;
+  -webkit-text-fill-color: #263b2d !important;
+  opacity: 1 !important;
+}
+
+.analytics-page .analytics-table .student-name {
+  color: #202b25 !important;
+  -webkit-text-fill-color: #202b25 !important;
+  font-weight: 700 !important;
+}
+
+/* Trend chart */
+.analytics-page .trend-column strong {
+  color: #3f5945 !important;
+  -webkit-text-fill-color: #3f5945 !important;
+  opacity: 1 !important;
+}
+
+.analytics-page .trend-column > span {
+  color: #465349 !important;
+  -webkit-text-fill-color: #465349 !important;
+  opacity: 1 !important;
+}
+
+/* Disclaimer */
+.analytics-page .analytics-disclaimer {
+  color: #59665d !important;
+  -webkit-text-fill-color: #59665d !important;
+  opacity: 1 !important;
+}
+
+/* Remove faded rendering inside analytics */
+.analytics-page .analytics-stat-card,
+.analytics-page .analytics-panel,
+.analytics-page .analytics-table {
+  filter: none !important;
+}

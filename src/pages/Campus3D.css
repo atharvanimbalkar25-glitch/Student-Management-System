@@ -1,0 +1,415 @@
+
+/* =========================================
+   CAMPUSOS 3D — CREAM + SAGE THEME
+========================================= */
+
+.campus3d-page {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 25px;
+  color: #202b25;
+  font-family: "DM Sans", Arial, sans-serif;
+  animation: pageReveal 0.6s ease;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER */
+
+.campus3d-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  padding: 24px 26px;
+  border: 1px solid rgba(32, 43, 37, 0.15);
+  border-radius: 8px;
+  background: #f6f6f1;
+}
+
+.campus3d-heading span {
+  color: #3f5945;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.campus3d-heading h1 {
+  margin: 10px 0;
+  color: #202b25;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  background: none;
+  -webkit-text-fill-color: #202b25;
+}
+
+.campus3d-heading p {
+  margin: 0;
+  color: #465349;
+  font-size: 13px;
+}
+
+.campus-live {
+  padding: 10px 15px;
+  border: 1px solid #c5d9c8;
+  border-radius: 5px;
+  color: #286344 !important;
+  background: #e1f0e5;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* 3D VIEWPORT */
+
+.campus3d-view {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 620px;
+  overflow: hidden;
+  border: 1px solid #cbd6c7;
+  border-radius: 8px;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #f1f3eb 0%,
+    #e5eadf 55%,
+    #d7e0d2 100%
+  );
+  box-shadow: 0 12px 35px rgba(32, 43, 37, 0.09);
+}
+
+.campus3d-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: transparent;
+}
+
+.campus3d-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  background: transparent;
+}
+
+/* BUILDING INFORMATION PANEL */
+
+.building-panel {
+  position: absolute;
+  z-index: 5;
+  top: 22px;
+  right: 22px;
+  width: 265px;
+  padding: 23px;
+  border: 1px solid #cbd6c7;
+  border-radius: 8px;
+  background: rgba(246, 246, 241, 0.97);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 12px 35px rgba(20, 35, 25, 0.16);
+  animation: panelEnter 0.35s ease;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.building-panel > button:first-child {
+  float: right;
+  width: 30px;
+  height: 30px;
+  margin: -8px -8px 0 0;
+  padding: 0;
+  border: 1px solid #d5ddd3;
+  border-radius: 7px;
+  color: #304936;
+  background: #e9ece4;
+}
+
+.building-panel span {
+  color: #3f5945;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.building-panel h2 {
+  margin: 17px 0 9px;
+  color: #202b25;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.building-panel h3 {
+  margin-top: 20px;
+  color: #3f5945;
+  font-size: 18px;
+}
+
+.building-panel p {
+  color: #465349;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.building-panel button {
+  padding: 11px 15px;
+  margin-top: 13px;
+  border: 1px solid #3f5945;
+  border-radius: 5px;
+  color: #ffffff;
+  background: #3f5945;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.building-panel button:hover {
+  background: #304936;
+  transform: translateY(-2px);
+}
+
+/* FLOOR TOOLBAR */
+
+.floor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(32, 43, 37, 0.15);
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+.floor-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.floor-buttons button,
+.back-campus {
+  padding: 11px 17px;
+  border: 1px solid #d5ddd3;
+  border-radius: 5px;
+  color: #354b3b;
+  background: #f1f4ed;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.floor-buttons button:hover,
+.back-campus:hover {
+  border-color: #9aaa95;
+  color: #304936;
+  background: #e3ebdf;
+  transform: translateY(-1px);
+}
+
+.floor-buttons button.floor-active {
+  border-color: #3f5945;
+  color: #ffffff;
+  background: #3f5945;
+  box-shadow: none;
+}
+
+.back-campus {
+  background: #e9eee5;
+}
+
+/* ROOM INFORMATION PANEL */
+
+.room-panel {
+  position: absolute;
+  z-index: 10;
+  top: auto;
+  right: 18px;
+  bottom: 18px;
+  width: 225px;
+  max-width: 225px;
+  padding: 18px;
+  border: 1px solid #cbd6c7;
+  border-radius: 8px;
+  background: rgba(246, 246, 241, 0.97);
+  box-shadow: 0 12px 30px rgba(20, 35, 25, 0.14);
+}
+
+.room-panel h2 {
+  overflow-wrap: anywhere;
+  color: #202b25;
+}
+
+.room-panel h3 {
+  margin-top: 20px;
+  color: #3f5945;
+  font-size: 19px;
+}
+
+.room-panel p {
+  color: #465349;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.room-panel button {
+  width: 100%;
+}
+
+/* HINT */
+
+.campus3d-hint {
+  margin-top: 15px;
+  color: #59665d;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+
+/* TEXT VISIBILITY */
+
+.campus3d-page h1,
+.campus3d-page h2,
+.campus3d-page h3,
+.campus3d-page p,
+.campus3d-page span {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .campus3d-view {
+    height: 540px;
+  }
+
+  .building-panel {
+    top: 12px;
+    right: 12px;
+    width: 230px;
+    padding: 17px;
+  }
+
+  .campus3d-heading {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 550px) {
+  .campus3d-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .campus3d-view {
+    height: 470px;
+    border-radius: 8px;
+  }
+
+  .floor-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .floor-buttons {
+    width: 100%;
+  }
+
+  .floor-buttons button {
+    flex: 1;
+  }
+
+  .building-panel {
+    width: 190px;
+    padding: 14px;
+  }
+
+  .room-panel {
+    right: 10px;
+    bottom: 10px;
+    width: 190px;
+    max-width: 190px;
+  }
+}
+/* ===== CAMPUS 3D TEXT VISIBILITY FIX ===== */
+
+/* Building Explorer panel */
+.building-panel,
+.room-panel {
+  color: #202b25 !important;
+}
+
+/* Building name */
+.building-panel h1,
+.building-panel h2,
+.building-panel h3,
+.building-panel h4,
+.room-panel h1,
+.room-panel h2,
+.room-panel h3,
+.room-panel h4 {
+  color: #263b2d !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+/* Panel descriptions and labels */
+.building-panel p,
+.building-panel span,
+.building-panel label,
+.room-panel p,
+.room-panel span,
+.room-panel label {
+  color: #59665d !important;
+  opacity: 1 !important;
+}
+
+/* Small section headings */
+.building-panel .section-title,
+.building-panel .panel-label,
+.room-panel .section-title,
+.room-panel .panel-label {
+  color: #3f5945 !important;
+  font-weight: 700 !important;
+}
+
+/* Buttons */
+.building-panel button,
+.room-panel button {
+  color: #263b2d !important;
+  opacity: 1 !important;
+}
+
+/* Keep text readable on all panel backgrounds */
+.building-panel *,
+.room-panel * {
+  text-shadow: none;
+}
